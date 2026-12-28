@@ -129,30 +129,38 @@ function apply(){
  document.querySelectorAll('[data-zh]').forEach(el=>{el.innerHTML=lang==='zh'?el.dataset.zh:el.dataset.en});
  document.getElementById('langBtn').textContent=lang==='zh'?'EN':'中文';
 }
-function toggleLang(){lang=lang==='zh'?'en':'zh';localStorage.setItem('lang',lang);apply()}
+function toggleLang(){lang=lang==='zh'?'en':'zh';localStorage.setItem('lang',lang);apply();if(window.drawChart)window.drawChart()}
 apply();
 
 (function(){
- // Simulated process data (seeded values), drift begins at point 29.
  const x=[0.12,-0.31,0.05,0.42,-0.18,0.27,-0.44,0.09,0.33,-0.22,0.15,-0.05,0.38,-0.29,0.11,0.24,-0.36,0.07,0.31,-0.14,0.19,-0.27,0.04,0.35,-0.11,0.22,-0.33,0.16,0.55,0.78,0.66,0.95,0.88,1.12,1.05,1.28,1.20,1.45,1.38,1.60];
- const lam=0.2,L=3;const phase1=x.slice(0,28);const mu=phase1.reduce((a,b)=>a+b,0)/phase1.length;const sig=Math.sqrt(phase1.reduce((a,b)=>a+(b-mu)**2,0)/(phase1.length-1)); let z=mu; const zs=[],ucl=[],lcl=[]; let first=-1;
- x.forEach((v,i)=>{z=lam*v+(1-lam)*z;zs.push(z);
+ const lam=0.2,L=3;const phase1=x.slice(0,28);
+ const mu=phase1.reduce((a,b)=>a+b,0)/phase1.length;
+ const sig=Math.sqrt(phase1.reduce((a,b)=>a+(b-mu)**2,0)/(phase1.length-1));
+ function drawChart(){
+  const svg=document.getElementById('ewma');
+  const W=Math.max(300,Math.round(svg.getBoundingClientRect().width)),H=240;
+  const X=i=>40+i*((W-48)/(x.length-1)), Y=v=>170-(v-mu)*90;
+  let z=mu;const zs=[],ucl=[],lcl=[];let first=-1;
+  x.forEach((v,i)=>{z=lam*v+(1-lam)*z;zs.push(z);
    const w=L*sig*Math.sqrt(lam/(2-lam)*(1-Math.pow(1-lam,2*(i+1))));
    ucl.push(mu+w);lcl.push(mu-w);
    if(first<0&&Math.abs(z-mu)>w)first=i;});
- const X=i=>70+i*(590/(x.length-1)), Y=v=>105-(v-mu)*150;
- const line=(arr,color,dash)=>'<polyline fill="none" stroke="'+color+'" stroke-width="1.6" '+(dash?'stroke-dasharray="4 5"':'')+' points="'+arr.map((v,i)=>X(i).toFixed(0)+','+Y(v).toFixed(0)).join(' ')+'"/>';
- let g='';
- g+=line(ucl,'#b9b0a0',1)+line(lcl,'#b9b0a0',1);
- g+='<line x1="56" y1="'+Y(mu)+'" x2="680" y2="'+Y(mu)+'" stroke="#8a8172"/>';
- g+='<text x="8" y="'+(Y(ucl[39])+4)+'" font-size="12" fill="#6e675c" font-family="ui-monospace,monospace">UCL</text>';
- g+='<text x="16" y="'+(Y(mu)+4)+'" font-size="12" fill="#6e675c" font-family="ui-monospace,monospace">CL</text>';
- g+='<text x="8" y="'+(Y(lcl[39])+4)+'" font-size="12" fill="#6e675c" font-family="ui-monospace,monospace">LCL</text>';
- g+=x.map((v,i)=>'<circle cx="'+X(i).toFixed(0)+'" cy="'+Y(v).toFixed(0)+'" r="2.4" fill="#a89e8c"/>').join('');
- g+='<polyline class="draw" fill="none" stroke="#1d4ed8" stroke-width="2" points="'+zs.map((v,i)=>X(i).toFixed(0)+','+Y(v).toFixed(0)).join(' ')+'"/>';
- if(first>=0){g+='<circle cx="'+X(first).toFixed(0)+'" cy="'+Y(zs[first]).toFixed(0)+'" r="5" fill="#b91c1c"/>';
- g+='<text x="'+(X(first)-150)+'" y="'+(Y(zs[first])-14)+'" font-size="12.5" fill="#b91c1c">首個超限點</text>';}
- const svg=document.getElementById('ewma');svg.innerHTML=g;if(window.innerWidth<640)svg.setAttribute('viewBox','40 0 640 210');
+  const line=(arr,color,dash)=>'<polyline fill="none" stroke="'+color+'" stroke-width="1.6" '+(dash?'stroke-dasharray="4 5"':'')+' points="'+arr.map((v,i)=>X(i).toFixed(0)+','+Y(v).toFixed(0)).join(' ')+'"/>';
+  let g=line(ucl,'#b9b0a0',1)+line(lcl,'#b9b0a0',1);
+  g+='<line x1="34" y1="'+Y(mu)+'" x2="'+(W-4)+'" y2="'+Y(mu)+'" stroke="#8a8172"/>';
+  g+='<text x="2" y="'+(Y(ucl[39])+4)+'" font-size="12" fill="#6e675c" font-family="ui-monospace,monospace">UCL</text>';
+  g+='<text x="8" y="'+(Y(mu)+4)+'" font-size="12" fill="#6e675c" font-family="ui-monospace,monospace">CL</text>';
+  g+='<text x="2" y="'+(Y(lcl[39])+4)+'" font-size="12" fill="#6e675c" font-family="ui-monospace,monospace">LCL</text>';
+  g+=x.map((v,i)=>'<circle cx="'+X(i).toFixed(0)+'" cy="'+Y(v).toFixed(0)+'" r="2.4" fill="#a89e8c"/>').join('');
+  g+='<polyline class="draw" fill="none" stroke="#1d4ed8" stroke-width="2" points="'+zs.map((v,i)=>X(i).toFixed(0)+','+Y(v).toFixed(0)).join(' ')+'"/>';
+  if(first>=0){g+='<circle cx="'+X(first).toFixed(0)+'" cy="'+Y(zs[first]).toFixed(0)+'" r="5" fill="#b91c1c"/>';
+   g+='<text text-anchor="end" x="'+(X(first)-9)+'" y="'+(Y(zs[first])-10)+'" font-size="12.5" fill="#b91c1c">'+(lang==='zh'?'首個超限點':'first out-of-control point')+'</text>';}
+  svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  svg.innerHTML=g;
+ }
+ window.drawChart=drawChart;drawChart();
+ addEventListener('resize',drawChart);
 })();
 
 </script></body></html>
