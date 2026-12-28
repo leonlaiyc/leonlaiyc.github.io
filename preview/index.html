@@ -19,7 +19,7 @@ background-image:radial-gradient(rgba(60,50,30,.035) 1px,transparent 1px);backgr
 header{display:flex;gap:28px;align-items:center}
 header img{width:112px;height:112px;border-radius:50%;object-fit:cover;border:1px solid var(--line);padding:3px;background:#fff}
 h1{font-family:Newsreader,"Noto Serif TC",serif;font-size:42px;font-weight:500;line-height:1.15;margin:0 0 6px;letter-spacing:-.01em}
-h1 .zh{font-family:"Noto Serif TC",serif;font-size:26px;color:var(--muted);margin-left:10px}
+h1 .zh{white-space:nowrap;font-family:"Noto Serif TC",serif;font-size:26px;color:var(--muted);margin-left:10px}
 .pos{margin:0;color:var(--muted);font-size:15.5px;line-height:1.65}
 .pos b{color:var(--ink);font-weight:700}
 .contact{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 0}
@@ -49,11 +49,9 @@ h2 .no{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--accen
 .skills{color:#38332c;font-size:15.5px}
 footer{margin-top:72px;border-top:1px solid var(--line);padding-top:26px;color:var(--muted);font-size:14.5px}
 footer a{color:var(--ink)}
-.reveal{opacity:0;transform:translateY(10px);transition:opacity .7s ease,transform .7s ease}
-.reveal.in{opacity:1;transform:none}
 .draw{stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 2.4s ease .3s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.draw{animation:none;stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.draw{animation:none;stroke-dashoffset:0}}
 @media(max-width:640px){.col{padding:40px 20px 64px}header{flex-direction:column;align-items:flex-start;gap:20px}h1{font-size:34px}.outcomes{grid-template-columns:1fr;gap:18px}}
 </style></head><body><div class="col">
 <div class="topbar"><span class="mono">leonlaiyc.com</span><button class="lang" id="langBtn" onclick="toggleLang()">EN</button></div>
@@ -69,50 +67,50 @@ footer a{color:var(--ink)}
 <a href="https://www.linkedin.com/in/statsleon">LinkedIn</a>
 <a href="https://github.com/leonlaiyc">GitHub</a>
 </nav>
-<section class="intro reveal">
+<section class="intro">
 <p data-zh="統計碩士，近 9 年產業經驗。擅長從雜訊裡找出訊號：帶過 6 人分析團隊，也當過 30 多人組織的執行長；現在選擇回到親手做資料的工作，想把實驗設計與建模用在研發與製造資料上。" data-en="Statistician by training, with nearly nine years in industry. I find signals in noisy data. I have led a six-person analytics team and a 30+ person organization, and I am now choosing to return to hands-on data work, applying experiment design and modeling to R&amp;D and manufacturing."></p>
-<p data-zh="Georgia Tech Analytics 碩士在讀（線上在職）。目前開放半導體與智慧製造的資料科學職缺。" data-en="M.S. in Analytics at Georgia Tech in progress (online, part-time). Currently open to data science roles in semiconductor and smart manufacturing."></p>
+<p data-zh="Georgia Tech Analytics 碩士在讀（線上在職）。求職方向：半導體與智慧製造的資料科學。" data-en="M.S. in Analytics at Georgia Tech in progress (online, part-time). Seeking data science roles in semiconductor and smart manufacturing."></p>
 </section>
-<section class="outcomes reveal">
-<div class="outcome"><b data-zh="&lt;3 小時" data-en="&lt;3 hours"></b><span data-zh="監控 50+ 客戶站台，異常發現由隔日縮短至 3 小時內" data-en="monitored 50+ client sites; anomaly detection latency cut from next day to under 3 hours"></span></div>
+<section class="outcomes">
+<div class="outcome"><b data-zh="&lt;3 小時" data-en="&lt;3 hours"></b><span data-zh="監控 50+ 客戶站台，異常發現由隔日縮短至 3 小時內" data-en="Automated monitoring of 50+ client sites cut issue detection from next day to under 3 hours"></span></div>
 <div class="outcome"><b>15% → 18–20%</b><span data-zh="建立實驗框架，迭代測試提升次日留存（+3–5 個百分點）" data-en="next-day retention (+3–5 pp) via an experimentation framework and iterative testing"></span></div>
-<div class="outcome"><b data-zh="停機減半" data-en="Downtime halved"></b><span data-zh="每次維護停機降到 30 分鐘內" data-en="maintenance downtime cut to under 30 minutes"></span></div>
+<div class="outcome"><b data-zh="停機減半" data-en="Downtime halved"></b><span data-zh="每次維護停機降到 30 分鐘內" data-en="Downtime per maintenance window cut to under 30 minutes"></span></div>
 </section>
-<figure class="reveal">
+<figure>
 <svg id="ewma" viewBox="0 0 700 210" role="img" aria-label="EWMA control chart, simulated data"></svg>
-<figcaption data-zh="EWMA 管制圖（λ=0.2，L=3，模擬資料）：製程開始漂移時，在它變成良率問題之前先抓到。這正是我想帶進製造現場的工作方式。" data-en="EWMA control chart (λ=0.2, L=3, simulated data): catch a process drift before it becomes a yield problem. This is the work I want to bring to the fab floor."></figcaption>
+<figcaption data-zh="EWMA 管制圖（λ=0.2，L=3，σ 由前 28 點估計，模擬資料；灰點＝原始值，藍線＝EWMA）：製程開始漂移時，在它變成良率問題之前先抓到。這正是我想帶進製造現場的工作方式。" data-en="EWMA control chart (λ=0.2, L=3, σ estimated from first 28 points, simulated data; grey dots = raw values, blue line = EWMA): catch a process drift before it becomes a yield problem. This is the work I want to bring to the fab floor."></figcaption>
 </figure>
 
 <h2><span class="no">01</span><span data-zh="作品" data-en="Selected work"></span></h2><hr class="rule">
-<div class="item reveal"><h3 data-zh="晶圓廠營運決策模擬" data-en="Fab operations decision simulation"></h3>
+<div class="item"><h3><a href="https://github.com/leonlaiyc/manufacturing-ops-analytics" data-zh="晶圓廠營運決策模擬" data-en="Fab operations decision simulation"></a></h3>
 <p data-zh="模擬產線資料，用 EWMA 監控設備漂移、定位瓶頸機台，探索統計方法在製造場景的應用。以模擬資料驗證方法，並非實際晶圓廠部署。" data-en="Simulated fab line data with EWMA drift monitoring and bottleneck detection, exploring statistical methods for manufacturing. Methods validated on simulated data, not a production fab deployment."></p>
 <div class="tags"><i>EWMA / SPC</i><i>Simulation</i><i>Anomaly detection</i></div></div>
-<div class="item reveal"><h3 data-zh="AI 工程助理（PoC）" data-en="AI engineering assistant (PoC)"></h3>
-<p data-zh="RAG 回答製程問題並附來源，案例用合成資料驗證。概念驗證階段，未宣稱真實使用者回饋。" data-en="RAG assistant answering process questions with cited sources, validated on synthetic cases. Proof of concept; no real-user feedback claimed."></p>
+<div class="item"><h3><a href="https://github.com/leonlaiyc/engineering-intelligence-platform" data-zh="AI 工程助理（PoC）" data-en="AI engineering assistant (PoC)"></a></h3>
+<p data-zh="RAG 回答製程問題並附來源，案例用合成資料驗證。概念驗證，使用合成資料。" data-en="RAG assistant answering process questions with cited sources, validated on synthetic cases. Proof of concept on synthetic data."></p>
 <div class="tags"><i>RAG</i><i>LLM evaluation</i></div></div>
-<div class="item reveal"><h3><a href="https://github.com/kirodotdev/KiroCrew/pull/2751">KiroCrew</a></h3>
+<div class="item"><h3><a href="https://github.com/kirodotdev/KiroCrew/pull/9674">KiroCrew</a></h3>
 <p data-zh="AWS 開源 AI agent 專案的社群貢獻者：AI workflow 設計、UX 改善與繁體中文在地化，含已合併的 MCP registry 搜尋修正。" data-en="Community contributor to the AWS open-source AI agent project: AI workflow design, UX improvements and Traditional Chinese localization, including a merged MCP registry search fix."></p>
 <div class="tags"><i>Open source</i><i>AI workflows</i><i>UX</i></div></div>
-<div class="item reveal"><h3 data-zh="Continuum" data-en="Continuum"></h3>
+<div class="item"><h3 data-zh="Continuum" data-en="Continuum"></h3>
 <p data-zh="讓多個 AI 助理共用一份記憶，工作跨工具延續，不必每次重述背景。獨立開發、自己每天在用。" data-en="One shared memory for multiple AI assistants, so work continues across tools without restating context. Built solo, used daily."></p>
 <div class="tags"><i>Agents</i><i>Product</i></div></div>
 
 <h2><span class="no">02</span><span data-zh="經歷" data-en="Experience"></span></h2><hr class="rule">
-<div class="item reveal"><div class="meta">2022/11 – 2025/03</div>
+<div class="item"><div class="meta">2022/11 – 2025/03</div>
 <h3 data-zh="執行長 · Photon Future" data-en="CEO · Photon Future"></h3>
 <p data-zh="帶領 30+ 人組織，涵蓋研發、產品、QA、營運與數據。這段經歷讓我先問「這個數字會改變哪個決策」，再決定做什麼分析。" data-en="Led a 30+ person organization across R&amp;D, product, QA, operations and data. It taught me to ask which decision a number would change before deciding what to analyze."></p></div>
-<div class="item reveal"><div class="meta">2020/06 – 2022/11</div>
+<div class="item"><div class="meta">2020/06 – 2022/11</div>
 <h3 data-zh="資料分析與數學部主管 · Photon Future" data-en="Head of Data Analytics &amp; Mathematics · Photon Future"></h3>
 <p data-zh="帶 6 人團隊，建立 50+ 站台監控與實驗框架，成果見上方三個數字。" data-en="Led a six-person team; built monitoring across 50+ sites and the experimentation framework behind the numbers above."></p></div>
-<div class="item reveal"><div class="meta">2016 – 2020</div>
-<h3 data-zh="資料職 · Simbo / Jumbo" data-en="Data roles · Simbo / Jumbo"></h3>
+<div class="item"><div class="meta">2016 – 2020</div>
+<h3 data-zh="數學工程師 → 資料分析師 · Simbo / Jumbo" data-en="Mathematician Engineer → Data Analyst · Simbo / Jumbo"></h3>
 <p data-zh="統計分析與建模，產業實務起點。" data-en="Statistical analysis and modeling in industry."></p></div>
 
 <h2><span class="no">03</span><span data-zh="技能與教育" data-en="Skills &amp; education"></span></h2><hr class="rule">
-<p class="skills reveal" data-zh="Python · SQL · R · XGBoost · 假設檢定 · SPC / EWMA · 實驗設計與 A/B 測試 · Kaggle top 9.4% · TOEFL 102" data-en="Python · SQL · R · XGBoost · Hypothesis testing · SPC / EWMA · Experiment design &amp; A/B testing · Kaggle top 9.4% · TOEFL 102"></p>
-<div class="item reveal"><div class="meta">2026 – </div>
+<p class="skills" data-zh="Python · SQL · R · XGBoost · 假設檢定 · SPC / EWMA · 實驗設計與 A/B 測試 · Kaggle top 9.4% · TOEFL 102" data-en="Python · SQL · R · XGBoost · Hypothesis testing · SPC / EWMA · Experiment design &amp; A/B testing · Kaggle top 9.4% · TOEFL 102"></p>
+<div class="item"><div class="meta">2026 – </div>
 <h3 data-zh="Georgia Tech · Analytics 碩士在讀（OMSA，線上）" data-en="Georgia Tech · M.S. in Analytics in progress (OMSA, online)"></h3></div>
-<div class="item reveal"><div class="meta">2016</div>
+<div class="item"><div class="meta">2016</div>
 <h3 data-zh="國立中興大學 · 統計學碩士" data-en="National Chung Hsing University · M.S. in Statistics"></h3>
 <p><span data-zh="碩士論文：台灣中部地區 PM2.5 預測模型。" data-en="Thesis: a PM2.5 prediction model for central Taiwan."></span> <a href="https://zenodo.org/records/15343810" data-zh="全文" data-en="Full text"></a></p></div>
 
@@ -137,12 +135,12 @@ apply();
 (function(){
  // Simulated process data (seeded values), drift begins at point 29.
  const x=[0.12,-0.31,0.05,0.42,-0.18,0.27,-0.44,0.09,0.33,-0.22,0.15,-0.05,0.38,-0.29,0.11,0.24,-0.36,0.07,0.31,-0.14,0.19,-0.27,0.04,0.35,-0.11,0.22,-0.33,0.16,0.55,0.78,0.66,0.95,0.88,1.12,1.05,1.28,1.20,1.45,1.38,1.60];
- const lam=0.2,L=3,mu=0,sig=1; let z=mu; const zs=[],ucl=[],lcl=[]; let first=-1;
+ const lam=0.2,L=3;const phase1=x.slice(0,28);const mu=phase1.reduce((a,b)=>a+b,0)/phase1.length;const sig=Math.sqrt(phase1.reduce((a,b)=>a+(b-mu)**2,0)/(phase1.length-1)); let z=mu; const zs=[],ucl=[],lcl=[]; let first=-1;
  x.forEach((v,i)=>{z=lam*v+(1-lam)*z;zs.push(z);
    const w=L*sig*Math.sqrt(lam/(2-lam)*(1-Math.pow(1-lam,2*(i+1))));
    ucl.push(mu+w);lcl.push(mu-w);
    if(first<0&&Math.abs(z-mu)>w)first=i;});
- const X=i=>70+i*(590/(x.length-1)), Y=v=>105-v*52;
+ const X=i=>70+i*(590/(x.length-1)), Y=v=>105-(v-mu)*150;
  const line=(arr,color,dash)=>'<polyline fill="none" stroke="'+color+'" stroke-width="1.6" '+(dash?'stroke-dasharray="4 5"':'')+' points="'+arr.map((v,i)=>X(i).toFixed(0)+','+Y(v).toFixed(0)).join(' ')+'"/>';
  let g='';
  g+=line(ucl,'#b9b0a0',1)+line(lcl,'#b9b0a0',1);
@@ -153,10 +151,8 @@ apply();
  g+=x.map((v,i)=>'<circle cx="'+X(i).toFixed(0)+'" cy="'+Y(v).toFixed(0)+'" r="2.4" fill="#a89e8c"/>').join('');
  g+='<polyline class="draw" fill="none" stroke="#1d4ed8" stroke-width="2" points="'+zs.map((v,i)=>X(i).toFixed(0)+','+Y(v).toFixed(0)).join(' ')+'"/>';
  if(first>=0){g+='<circle cx="'+X(first).toFixed(0)+'" cy="'+Y(zs[first]).toFixed(0)+'" r="5" fill="#b91c1c"/>';
- g+='<text x="'+(X(first)-150)+'" y="'+(Y(zs[first])-14)+'" font-size="12.5" fill="#b91c1c">first out-of-control point</text>';}
- document.getElementById('ewma').innerHTML=g;
+ g+='<text x="'+(X(first)-150)+'" y="'+(Y(zs[first])-14)+'" font-size="12.5" fill="#b91c1c">首個超限點</text>';}
+ const svg=document.getElementById('ewma');svg.innerHTML=g;if(window.innerWidth<640)svg.setAttribute('viewBox','40 0 640 210');
 })();
 
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script></body></html>
