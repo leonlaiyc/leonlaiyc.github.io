@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#ffffff;--ink:#111827;--muted:#4b5563;--faint:#6b7280;--line:#e5e7eb;--accent:#0f766e;--soft:#f8fafc}
+:root{--bg:#ffffff;--ink:#111827;--muted:#4b5563;--faint:#6b7280;--line:#e5e7eb;--accent:#1d4ed8;--soft:#f8fafc}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",-apple-system,"Segoe UI",sans-serif;font-size:16.5px;line-height:1.85}
 .col{max-width:880px;margin:0 auto;padding:56px 28px 88px}
@@ -64,8 +64,9 @@ footer a{color:var(--ink)}
 .motto{font-family:Georgia,"Noto Serif TC",serif;font-style:italic;font-size:19px;color:#4b5563;margin:8px 0 10px}.icons{display:flex;gap:12px;margin-top:20px}.icons a{width:44px;height:44px;border-radius:50%;background:#111827;display:flex;align-items:center;justify-content:center}.icons a:hover{background:var(--accent)}.icons svg{width:20px;height:20px;fill:#fff}
 .role{font-size:15px;font-weight:500;word-break:keep-all}.intro{max-width:680px;margin:36px 0 0}.intro p{margin:0 0 14px;color:#1f2937;line-height:1.8}
 @media(min-width:761px){.hero>.intro{grid-column:1/-1;margin:0 auto;padding-top:32px;border-top:1px solid #e5e7eb}}
+.totop{position:fixed;right:22px;bottom:22px;width:44px;height:44px;border-radius:50%;background:#111827;color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:18px;box-shadow:0 8px 20px rgba(17,24,39,.25)}.totop:hover{background:var(--accent)}
 </style></head><body><div class="col">
-<div class="topbar"><div class="brand"><span class="mark"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='#172235'/><path d='M19 13 V48 H48' fill='none' stroke='#F4F7FB' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/><path d='M31 37 L37 31 L42 35 L49 22' fill='none' stroke='#64D9B5' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/><circle cx='49' cy='22' r='4' fill='#FF796F'/></svg></span>leonlaiyc.com</div><button class="lang" id="langBtn" onclick="toggleLang()">EN</button></div>
+<div class="topbar" style="justify-content:flex-end"><button class="lang" id="langBtn" onclick="toggleLang()">EN</button></div>
 
 <section class="hero"><img src="assets/leon-portrait.jpg" alt="Yu-Chen (Leon) Lai 賴昱辰">
 <div>
@@ -80,54 +81,11 @@ footer a{color:var(--ink)}
 </div>
 </div>
 
-<div class="intro"><p data-zh="統計碩士，9 年資料與統計經驗。我擅長根因分析、異常偵測、實驗設計，用專業解決問題，並持續改善。" data-en="Statistics master, nine years in data and statistics. I specialize in root-cause analysis, anomaly detection and experiment design — solving problems with rigor, and always improving."></p>
-<p data-zh="目前在 Georgia Tech 線上攻讀 Analytics 碩士（OMSA）。" data-en="Currently pursuing an online M.S. in Analytics at Georgia Tech (OMSA)."></p>
+<div class="intro"><p data-zh="統計碩士，9 年資料與統計經驗。擅長根因分析、異常偵測、實驗設計，用專業解決問題，並持續改善。" data-en="Statistics master, nine years in data and statistics. I specialize in root-cause analysis, anomaly detection and experiment design — solving problems with rigor, and always improving."></p>
 </div>
 </section>
 
-<h2><span class="no">01</span><span data-zh="作品" data-en="Projects"></span></h2>
-<div class="grid">
-<div class="card"><h3><a href="https://leonlaiyc.com/aws_game_data_platform/" data-zh="AWS 資料平台與 AI 工作流" data-en="AWS Data Platform & AI Workflows"></a></h3>
-<p data-zh="一套雲端架構解決四個營運痛點：異常偵測、實驗運營、受治理的自然語言分析、合作夥伴整合支援。含兩分鐘實機操作影片、169 項測試與成本紀錄。" data-en="One cloud architecture for four operational problems: anomaly detection, experiment operations, governed natural-language analytics, and partner integration support. Includes a two-minute demo video, 169 tests and cost records."></p>
-<div class="tags"><i>AWS</i><i>Serverless</i><i>RAG</i><i>Data platform</i></div>
-<div class="links"><a href="https://leonlaiyc.com/aws_game_data_platform/">Demo</a><a href="https://github.com/leonlaiyc/aws_game_data_platform">GitHub</a></div></div>
-
-<div class="card"><h3><a href="https://leonlaiyc.com/manufacturing-ops-analytics/" data-zh="晶圓廠營運決策模擬" data-en="Fab Operations Decision Simulation"></a></h3>
-<p data-zh="合成晶圓廠加真實製造紀錄診斷：瓶頸定位、產能 what-if、慢性劣化監控、派工與良率取捨，方法用已知標準答案驗證。" data-en="Synthetic fab plus real manufacturing-log diagnosis: bottleneck proof, capacity what-ifs, slow-drift monitoring, dispatching and yield trade-offs, validated against known ground truth."></p>
-<div class="tags"><i>Simulation</i><i>SPC / EWMA</i><i>Process mining</i></div>
-<div class="links"><a href="https://leonlaiyc.com/manufacturing-ops-analytics/">Demo</a><a href="https://github.com/leonlaiyc/manufacturing-ops-analytics">GitHub</a></div></div>
-
-<div class="card"><h3><a href="https://leonlaiyc.com/coupon-experiment-decision-framework/" data-zh="貝氏成長實驗框架" data-en="Bayesian Growth Experiment Framework"></a></h3>
-<p data-zh="折價券實驗的雙軌決策系統：兩週快軌決策、180 天長軌校準，用貝氏證據決定推進、限制、收集或停止。" data-en="A dual-track decision system for coupon experiments: two-week fast-track decisions calibrated against 180-day outcomes, using Bayesian evidence to advance, limit, collect or stop."></p>
-<div class="tags"><i>Bayesian</i><i>A/B testing</i><i>Experiment design</i></div>
-<div class="links"><a href="https://leonlaiyc.com/coupon-experiment-decision-framework/">Demo</a><a href="https://github.com/leonlaiyc/coupon-experiment-decision-framework">GitHub</a></div></div>
-
-<div class="card"><h3><a href="https://leonlaiyc.com/engineering-intelligence-platform/" data-zh="AI 工程助理（EIP）" data-en="AI Engineering Assistant (EIP)"></a></h3>
-<p data-zh="RAG 回答製程與設備問題並附來源，結合設備資料查詢與證據導向的決策支援。概念驗證，使用合成資料。" data-en="RAG assistant answering process and equipment questions with cited sources, combining equipment analytics and evidence-driven decision support. Proof of concept on synthetic data."></p>
-<div class="tags"><i>RAG</i><i>LLM evaluation</i><i>Agents</i></div>
-<div class="links"><a href="https://leonlaiyc.com/engineering-intelligence-platform/">Demo</a><a href="https://github.com/leonlaiyc/engineering-intelligence-platform">GitHub</a></div></div>
-
-<div class="card"><h3><a href="https://leonlaiyc.com/industrial-visual-anomaly-detection/" data-zh="PCB 視覺異常偵測" data-en="PCB Visual Anomaly Detection"></a></h3>
-<p data-zh="VisA PCB 資料集實作：normal-only CNN 特徵、ROI 評分與穩健性實驗、監督式 YOLO，完整記錄什麼有效、什麼失敗。" data-en="Hands-on VisA PCB work: normal-only CNN features, ROI scoring and robustness experiments, supervised YOLO, with honest records of what worked and what failed."></p>
-<div class="tags"><i>Computer vision</i><i>CNN</i><i>YOLO</i></div>
-<div class="links"><a href="https://leonlaiyc.com/industrial-visual-anomaly-detection/">Demo</a><a href="https://github.com/leonlaiyc/industrial-visual-anomaly-detection">GitHub</a></div></div>
-
-<div class="card"><h3><a href="https://github.com/kirodotdev/KiroCrew/pull/9674">KiroCrew</a></h3>
-<p data-zh="AWS 開源 AI agent 專案的社群貢獻者：AI workflow 設計、UX 改善與繁體中文在地化，含已合併的 MCP registry 搜尋修正。" data-en="Community contributor to the AWS open-source AI agent project: AI workflow design, UX improvements and Traditional Chinese localization, including a merged MCP registry search fix."></p>
-<div class="tags"><i>Open source</i><i>AI workflows</i><i>UX</i></div>
-<div class="links"><a href="https://github.com/kirodotdev/KiroCrew/pull/9674">Merged PR</a></div></div>
-
-<div class="card"><h3><a href="https://www.kaggle.com/leonlaigogo">Kaggle</a></h3>
-<p data-zh="競賽成績 top 9.4%，以驗證紀律與特徵工程為主的建模實作。" data-en="Competition results in the top 9.4%, with modeling work focused on validation discipline and feature engineering."></p>
-<div class="tags"><i>Machine learning</i><i>XGBoost</i></div>
-<div class="links"><a href="https://www.kaggle.com/leonlaigogo">Profile</a></div></div>
-
-<div class="card"><h3 data-zh="Continuum" data-en="Continuum"></h3>
-<p data-zh="讓多個 AI 助理共用一份記憶，工作跨工具延續，不必每次重述背景。獨立開發、自己每天在用。" data-en="One shared memory for multiple AI assistants, so work continues across tools without restating context. Built solo, used daily."></p>
-<div class="tags"><i>Agents</i><i>Product</i></div></div>
-</div>
-
-<h2><span class="no">02</span><span data-zh="經歷" data-en="Experience"></span></h2>
+<h2><span class="no">01</span><span data-zh="經歷" data-en="Experience"></span></h2>
 <div class="exp"><div class="meta">2022/11 – 2025/03</div>
 <h3 data-zh="執行長 · Photon Future" data-en="CEO · Photon Future"></h3>
 <p data-zh="帶領 30 多人組織（研發、產品、QA、營運、數據），負責公司營運與重大決策。" data-en="Led a 30+ person organization (R&amp;D, product, QA, operations, data), owning company operations and key decisions."></p>
@@ -150,29 +108,60 @@ footer a{color:var(--ink)}
 <h3 data-zh="數學工程師 → 資料分析師 · Simbo / Jumbo" data-en="Mathematician Engineer → Data Analyst · Simbo / Jumbo"></h3>
 <p data-zh="從 SA/SD 系統分析與設計開始，從零打造一套物件導向的 Java 系統，需求、架構到實作一手包辦。之後轉入資料分析，負責統計建模與營運數據分析。" data-en="Starting from SA/SD (system analysis and design), I built an object-oriented Java system from scratch, covering requirements, architecture and implementation. I then moved into data analysis, owning statistical modeling and operational analytics."></p></div>
 
-<h2><span class="no">03</span><span data-zh="技能與教育" data-en="Skills & Education"></span></h2>
-<div class="two">
-<div><h3 data-zh="技能" data-en="Skills"></h3>
-<p>Python · SQL · R · Java · XGBoost · <span data-zh="假設檢定" data-en="Hypothesis testing"></span> · SPC / EWMA · <span data-zh="實驗設計與 A/B 測試" data-en="Experiment design & A/B testing"></span> · RAG · AWS</p>
-<h3 data-zh="語言與考試" data-en="Languages & Tests"></h3>
-<ul><li>TOEFL 102 · AWS Certified AI Practitioner (AIF-C01) · Microsoft Azure Fundamentals (AZ-900)</li><li>GRE V154 · Q170</li></ul></div>
-<div><h3 data-zh="教育" data-en="Education"></h3>
-<ul>
-<li data-zh="Georgia Tech · Analytics 碩士在讀（OMSA，線上），2026 –" data-en="Georgia Tech · M.S. in Analytics in progress (OMSA, online), 2026 –"></li>
-<li data-zh="國立中興大學 · 統計學碩士，2016" data-en="National Chung Hsing University · M.S. in Statistics, 2016"></li>
-<li><span data-zh="碩士論文：台灣中部地區 PM2.5 預測模型" data-en="Thesis: PM2.5 prediction model for central Taiwan"></span> · <a href="https://zenodo.org/records/15343810" data-zh="全文" data-en="Full text"></a></li>
-</ul></div>
+<h2><span class="no">02</span><span data-zh="作品" data-en="Projects"></span></h2>
+<div class="grid">
+<div class="card"><h3><a href="https://github.com/kirodotdev/KiroCrew/graphs/contributors?all=1">KiroCrew</a></h3>
+<p data-zh="AWS 開源 AI agent 專案 Top 20 的社群貢獻者" data-en="Top-20 community contributor to the AWS open-source AI agent project"></p>
+<div class="links"><a href="https://github.com/kirodotdev/KiroCrew/graphs/contributors?all=1">Contributors</a></div></div>
+
+<div class="card"><h3><a href="https://www.kaggle.com/leonlaigogo">Kaggle</a></h3>
+<p data-zh="Predict Customer Churn 競賽成績 Top 9.4%" data-en="Predict Customer Churn competition — Top 9.4%"></p>
+<div class="links"><a href="https://www.kaggle.com/leonlaigogo">Profile</a></div></div>
+
+<div class="card"><h3><a class="demo" href="https://leonlaiyc.com/engineering-intelligence-platform/" data-zh="AI 工程助理（EIP）" data-en="AI Engineering Assistant (EIP)"></a></h3>
+<p data-zh="如何運用 AI 與資料分析協助工程問題排查，提高效率。" data-en="How AI and data analysis help engineers troubleshoot problems and work more efficiently."></p>
+<div class="links"><a class="demo" href="https://leonlaiyc.com/engineering-intelligence-platform/">Demo</a><a href="https://github.com/leonlaiyc/engineering-intelligence-platform">GitHub</a></div></div>
+
+<div class="card"><h3><a class="demo" href="https://leonlaiyc.com/aws_game_data_platform/" data-zh="AWS 資料平台" data-en="AWS Data Platform"></a></h3>
+<p data-zh="目標解決四個營運痛點：異常偵測、實驗運營、受治理的自然語言分析、合作夥伴整合支援。" data-en="Built to solve four operational pain points: anomaly detection, experiment operations, governed natural-language analytics, and partner integration support."></p>
+<div class="links"><a class="demo" href="https://leonlaiyc.com/aws_game_data_platform/">Demo</a><a href="https://github.com/leonlaiyc/aws_game_data_platform">GitHub</a></div></div>
+
+<div class="card"><h3><a class="demo" href="https://leonlaiyc.com/manufacturing-ops-analytics/" data-zh="晶圓廠營運決策模擬" data-en="Fab Operations Decision Simulation"></a></h3>
+<p data-zh="製造紀錄診斷：瓶頸定位、產能 what-if、慢性劣化監控、派工與良率取捨。" data-en="Manufacturing-log diagnosis: bottleneck location, capacity what-ifs, slow-drift monitoring, dispatching and yield trade-offs."></p>
+<div class="links"><a class="demo" href="https://leonlaiyc.com/manufacturing-ops-analytics/">Demo</a><a href="https://github.com/leonlaiyc/manufacturing-ops-analytics">GitHub</a></div></div>
+
+<div class="card"><h3><a class="demo" href="https://leonlaiyc.com/coupon-experiment-decision-framework/" data-zh="貝葉斯實驗設計" data-en="Bayesian Experiment Design"></a></h3>
+<p data-zh="在實驗設計中，團隊要如何在短時間內取得足以行動的決策資訊？" data-en="In experiment design, how can a team get decision-ready information fast enough to act?"></p>
+<div class="links"><a class="demo" href="https://leonlaiyc.com/coupon-experiment-decision-framework/">Demo</a><a href="https://github.com/leonlaiyc/coupon-experiment-decision-framework">GitHub</a></div></div>
+
+<div class="card"><h3><a class="demo" href="https://leonlaiyc.com/industrial-visual-anomaly-detection/" data-zh="電腦視覺異常偵測" data-en="Computer Vision Anomaly Detection"></a></h3>
+<p data-zh="以 CNN 與 YOLO 探索 PCB 異常檢測。" data-en="Exploring PCB anomaly detection with CNN and YOLO."></p>
+<div class="links"><a class="demo" href="https://leonlaiyc.com/industrial-visual-anomaly-detection/">Demo</a><a href="https://github.com/leonlaiyc/industrial-visual-anomaly-detection">GitHub</a></div></div>
+
+<div class="card"><h3 data-zh="Continuum" data-en="Continuum"></h3>
+<p data-zh="讓多 AI 助理共用記憶，規範與 Skill，讓工作跨平台延續。" data-en="Shared memory, rules and skills for multiple AI assistants, so work continues across platforms."></p></div>
 </div>
 
-<footer>
-<a href="mailto:leon@leonlaiyc.com">leon@leonlaiyc.com</a> · <a href="https://www.linkedin.com/in/statsleon">LinkedIn</a> · <a href="https://github.com/leonlaiyc">GitHub</a> · <a href="assets/Yu-Chen_Leon_Lai_CV.pdf">CV (PDF)</a>
-<div style="margin-top:10px">© 2026 賴昱辰 Yu-Chen (Leon) Lai</div>
-</footer>
+<h2><span class="no">03</span><span data-zh="教育" data-en="Education"></span></h2>
+<div class="two">
+<div><ul>
+<li data-zh="Georgia Tech · Analytics 碩士（在職專班，線上），2026 –" data-en="Georgia Tech · M.S. in Analytics (part-time, online), 2026 –"></li>
+<li data-zh="國立中興大學 · 統計學碩士" data-en="National Chung Hsing University · M.S. in Statistics"></li>
+<li><span data-zh="碩士論文：" data-en="Thesis: "></span><a href="https://zenodo.org/records/15343810" data-zh="台灣中部地區 PM2.5 預測模型" data-en="PM2.5 Prediction Model for Central Taiwan"></a></li>
+</ul></div>
+<div><h3 data-zh="語言與認證" data-en="Languages & Certifications"></h3>
+<ul><li>TOEFL 102 · GRE V154 · Q170</li>
+<li>AWS Certified AI Practitioner (AIF-C01) · Microsoft Azure Fundamentals (AZ-900)</li></ul></div>
 </div>
+
+<footer><div class="brand"><span class="mark"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='#172235'/><path d='M19 13 V48 H48' fill='none' stroke='#F4F7FB' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/><path d='M31 37 L37 31 L42 35 L49 22' fill='none' stroke='#60a5fa' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/><circle cx='49' cy='22' r='4' fill='#FF796F'/></svg></span>leonlaiyc.com</div><div style="margin-top:10px">© 2026 賴昱辰 Yu-Chen (Leon) Lai</div></footer>
+</div>
+<a class="totop" href="#" aria-label="Back to top" title="回到最上">↑</a>
 <script>
 let lang=localStorage.getItem('lang')||'zh';
 function apply(){document.documentElement.lang=lang==='zh'?'zh-Hant':'en';
 document.querySelectorAll('[data-zh]').forEach(el=>{el.innerHTML=lang==='zh'?el.dataset.zh:el.dataset.en});
+document.querySelectorAll('a.demo').forEach(a=>{a.href=a.href.split('?')[0]+'?lang='+(lang==='zh'?'zh':'en')});
 document.getElementById('langBtn').textContent=lang==='zh'?'EN':'中文';}
 function toggleLang(){lang=lang==='zh'?'en':'zh';localStorage.setItem('lang',lang);apply()}
 apply();
